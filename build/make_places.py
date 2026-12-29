@@ -32,6 +32,8 @@ from common import RESTRICTED
 TOWN = re.compile("[읍면]$")
 # place=village로 적혀 있지만 길 이름인 곳
 NOT_VILLAGES = {"초정로"}
+# OSM에 잘못 적힌 이름. 같은 자료의 길 이름은 "화절령길"이다
+FIXED_NAMES = {"회절령": "화절령"}
 KIND = {"city": "si", "county": "si", "town": "eup", "village": "ri", "peak": "peak", "saddle": "sad"}
 # 화면에 나타나는 배율(시·군 0, 읍·면 9, 나머지 11.5)에 맞춘 타일의 최소 배율
 MIN_ZOOM = {"si": 0, "city": 0, "eup": 9, "ri": 11, "sad": 11, "peak": 11}
@@ -96,6 +98,7 @@ def read_places(rows, areas, dropped):
         raw = (p.get("name:ko") or p.get("name") or "").strip()
         lon, lat = x["geometry"]["coordinates"]
         name = re.sub(r"\(.*?\)", "", raw).replace(" ", "")
+        name = FIXED_NAMES.get(name, name)
         where = region(areas, lon, lat)
         if not raw or not name:
             reason = "이름 없음"

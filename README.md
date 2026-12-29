@@ -40,7 +40,7 @@ iOS 앱 임도록에 들어 있는 대한민국 도로 지도와 지명 자료�
 - **도로:** `motorway`, `trunk`, `primary`, `secondary`, `tertiary`, `unclassified`, `track`만 남겼습니다. 시·도 경계에서 잘라 권역별로 나눴습니다.
 - **통행 제한:** `access`는 원본과 다를 수 있습니다. `motorcar`, `motor_vehicle`, `vehicle`, `access` 순서로 보고 처음 나오는 값이 제한이면 그 값을 넣었습니다.
 - **축소 지도:** 줌 6~13은 선을 단순화하고 일부 도로를 뺐습니다. 아주 짧은 임도와 제한 도로는 사라지지 않게 조금 늘였습니다.
-- **지명:** 이름이 없거나 한글로 쓸 수 없는 곳 등을 빼고, 읍·면은 행정복지센터 자리로 옮기고, 1 km 안의 같은 종류, 같은 이름은 하나로 합쳤습니다. 이름의 괄호와 빈칸을 없앴습니다.
+- **지명:** 이름이 없거나 한글로 쓸 수 없는 곳 등을 빼고, 읍·면은 행정복지센터 자리로 옮기고, 1 km 안의 같은 종류, 같은 이름은 하나로 합쳤습니다. 이름의 괄호와 빈칸을 없앴습니다. 정선의 고개 한 곳은 원본의 "회절령"을 "화절령"으로 고쳤습니다.
 
 자세한 규칙과 다시 만드는 방법은 [build/README.md](build/README.md)에 있습니다.
 
@@ -72,7 +72,7 @@ Sizes and SHA-256 values are in [data/FILES.tsv](data/FILES.tsv). After cloning,
 
 **Source.** [Geofabrik South Korea extract](https://download.geofabrik.de/asia/south-korea.html) `south-korea-261225.osm.pbf`, data as of 2026-12-25 21:21:35 UTC, SHA-256 `d0fdb4da54572e78f2903fda58b0f1ee4a506cd0da8b59848f7bf8febc18e4ba`. The first extraction date of the Gangwon fallback map was not recorded; all 49,313 of its roads were matched to this source.
 
-**Changes.** Only seven road classes are kept, and roads are cut at province borders. `access` may differ from OSM: the first of `motorcar`, `motor_vehicle`, `vehicle`, `access` is used when it is a restriction. Lines are simplified and some roads left out below zoom 14, and very short tracks and restricted roads are slightly lengthened so they stay visible. Some place names are filtered out, spaces and brackets are removed from names, towns are moved to their local government office, and nearby duplicates are merged.
+**Changes.** Only seven road classes are kept, and roads are cut at province borders. `access` may differ from OSM: the first of `motorcar`, `motor_vehicle`, `vehicle`, `access` is used when it is a restriction. Lines are simplified and some roads left out below zoom 14, and very short tracks and restricted roads are slightly lengthened so they stay visible. Some place names are filtered out, spaces and brackets are removed from names, towns are moved to their local government office, and nearby duplicates are merged. The name of one pass in Jeongseon is corrected from "회절령" to "화절령".
 
 **Rebuilding.** See [build/README.md](build/README.md) (Korean, with commands). The script that first extracted the Gangwon fallback map no longer exists, so that map is provided as a finished file.
 
